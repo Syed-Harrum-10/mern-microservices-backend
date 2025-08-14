@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  auth-service:
+    build: .
+    command: node auth/index.js
+    ports:
+      - "5000:5000"
+    environment:
+      - TOKEN=your_secret_token
+      - NODE_ENV=development
+
+  user-service:
+    build: .
+    command: node user/index.js
+    ports:
+      - "5001:5001"
+    environment:
+      - CLOUD_NAME=your_cloud_name
+      - API_KEY=your_api_key
+      - API_SECRET=your_api_secret
+
+  gateway:
+    build: .
+    command: node gateway.js
+    ports:
+      - "4000:4000"
